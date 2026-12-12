@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">PulseCloud</string>
+    <string name="auth_tagline">Live REST Feeds. Instant Cloud Sync.</string>
+    <string name="auth_subtitle">Sign in with Google to browse public cloud articles, publish updates, and sync your personal bookmarks across devices with offline support.</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="tab_feed">Feed</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_profile">Profile</string>
+    <string name="empty_saved_title">No cloud bookmarks yet</string>
+    <string name="empty_saved_subtitle">Tap the bookmark icon on any feed story to save it to Cloud Firestore with personal notes and priority tags.</string>
+    <string name="empty_feed_title">No stories match your filter</string>
+    <string name="empty_feed_subtitle">Try clearing your search query or pull down to refresh from the public REST API.</string>
+</resources>

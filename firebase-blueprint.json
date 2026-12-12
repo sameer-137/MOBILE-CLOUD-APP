@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile stored at /users/{userId}. Auto-created on first Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 60 characters)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email address (PII, owner-only read)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional user bio (0 to 200 characters)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL (0 to 500 characters)."
+        },
+        "savedCount": {
+          "type": "integer",
+          "description": "Cached count of saved items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User-saved REST API post bookmark with personal cloud notes, priority, and tags stored at /users/{userId}/items/{itemId}.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching parent {userId}."
+        },
+        "apiPostId": {
+          "type": "integer",
+          "description": "Corresponding REST API post ID (immutable)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Item title (1 to 140 characters)."
+        },
+        "body": {
+          "type": "string",
+          "description": "Item body content (1 to 2000 characters)."
+        },
+        "authorLabel": {
+          "type": "string",
+          "description": "Author display label from API (1 to 60 characters)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional personal cloud note (0 to 500 characters)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Bookmark priority tier."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 5 string tags."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the saved item is starred as a favorite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "apiPostId",
+        "title",
+        "body",
+        "authorLabel",
+        "priority",
+        "tags",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile documents."
+    },
+    "/users/{userId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Owner-isolated saved REST API bookmarks and notes."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PulseCloud",
+  "description": "Mobile cloud feed and personal bookmarks app powered by a public REST API, Google Sign-In, and Cloud Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
